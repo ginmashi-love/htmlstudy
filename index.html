@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>おじのHTML道場（AIに負けない学び方）</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; margin: 0; background: #f6f7fb; color: #111; }
+    header { padding: 16px; background: #fff; position: sticky; top: 0; border-bottom: 1px solid #e6e8ef; }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 6px 0 0; font-size: 13px; color: #444; }
+    main { max-width: 920px; margin: 0 auto; padding: 16px; display: grid; gap: 12px; }
+    .card { background: #fff; border: 1px solid #e6e8ef; border-radius: 14px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .row { display: grid; gap: 12px; }
+    @media (min-width: 860px) { .row { grid-template-columns: 1.1fr 0.9fr; } }
+    h2 { font-size: 16px; margin: 0 0 8px; }
+    h3 { font-size: 14px; margin: 12px 0 8px; }
+    .muted { color: #555; font-size: 13px; line-height: 1.55; }
+    .pill { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #eef2ff; margin-right: 6px; }
+    .btn { border: 1px solid #d7dbee; background: #fff; padding: 10px 12px; border-radius: 12px; font-size: 14px; cursor: pointer; }
+    .btn.primary { background: #111; color: #fff; border-color: #111; }
+    .btn:active { transform: translateY(1px); }
+    .grid2 { display: grid; gap: 10px; }
+    @media (min-width: 520px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+    textarea, input[type="text"] {
+      width: 100%; box-sizing: border-box; border: 1px solid #d7dbee; border-radius: 12px; padding: 10px 12px; font-size: 14px; background: #fff;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    pre { background: #0b1020; color: #e8ecff; padding: 12px; border-radius: 14px; overflow: auto; font-size: 12px; line-height: 1.6; }
+    .ok { color: #0a7a2f; font-weight: 700; }
+    .ng { color: #b00020; font-weight: 700; }
+    .progress { height: 10px; background: #edf0fb; border-radius: 999px; overflow: hidden; }
+    .bar { height: 100%; background: #111; width: 0%; transition: width 250ms ease; }
+    .q { border-top: 1px dashed #e6e8ef; padding-top: 10px; margin-top: 10px; }
+    .small { font-size: 12px; color: #666; }
+    .checklist label { display: flex; gap: 8px; align-items: start; margin: 8px 0; font-size: 14px; }
+    .checklist input { margin-top: 3px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>おじのHTML道場</h1>
+  <p>AIで学ぶ。ただし「分かった気」と「間違い事故」を設計で潰す。</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="grid2">
+      <div>
+        <h2>進捗</h2>
+        <div class="progress" aria-label="progress"><div class="bar" id="bar"></div></div>
+        <p class="muted" id="progressText">0/3 クリア</p>
+      </div>
+      <div>
+        <h2>今日のルール（固定）</h2>
+        <p class="muted">
+          <span class="pill">読む</span>
+          <span class="pill">解く</span>
+          <span class="pill">1行で言う</span>
+          <br />
+          AIに聞く前に <b>自分の仮説</b> を書く。AIの答えは <b>必ず検査</b> する。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="row">
+    <section class="card">
+      <h2>レッスン1：HTMLは骨組み</h2>
+      <p class="muted">
+        HTMLは「ページの中身を並べる文字」。見た目はCSS、動きはJavaScript。
+        今日はHTMLだけ。
+      </p>
+
+      <h3>最小の型（これが土台）</h3>
+      <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;おじのページ&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;見出し&lt;/h1&gt;
+  &lt;p&gt;文章&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+      <div class="q">
+        <h3>クイズ1（読むだけ禁止）</h3>
+        <p class="muted">画面に見える内容を書く場所はどこ？（答えは英語1語）</p>
+        <input id="q1" type="text" placeholder="例：body" />
+        <button class="btn primary" onclick="check(1)">判定</button>
+        <div id="r1" class="muted small"></div>
+
+        <h3>1行で言う（理解固定）</h3>
+        <textarea id="s1" placeholder="例：HTMLはWebページの骨組みを作るための文字"></textarea>
+        <button class="btn" onclick="saveSentence(1)">保存</button>
+        <span id="s1msg" class="small"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>AIに聞く前の「自分の仮説」</h2>
+      <p class="muted">
+        これを飛ばすと「丸投げ」になって事故る。<br/>
+        まず自分の考えを短く書く → それからAIに確認。
+      </p>
+      <textarea id="hypo" placeholder="例：bodyに書いたものだけ画面に出るはず。headは設定だけ。"></textarea>
+      <button class="btn" onclick="saveHypo()">仮説を保存</button>
+      <div id="hypomsg" class="small"></div>
+
+      <h3>AI用質問テンプレ（コピペ）</h3>
+      <pre id="promptBox"></pre>
+      <button class="btn primary" onclick="copyPrompt()">この質問文をコピー</button>
+      <div id="copymsg" class="small"></div>
+
+      <h3>AIの答え検査（チェックリスト）</h3>
+      <div class="checklist" id="checklist"></div>
+      <button class="btn" onclick="gradeChecklist()">検査結果</button>
+      <div id="clmsg" class="muted small"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>レッスン2：よく使うタグ5つ</h2>
+    <p class="muted">
+      使うのはまずこれだけ：見出し(h1)、文章(p)、改行(br)、箇条書き(ul/li)、リンク(a)
+    </p>
+
+    <div class="q">
+      <h3>クイズ2</h3>
+      <p class="muted">文章（段落）に使うタグは？（答えは1語）</p>
+      <input id="q2" type="text" placeholder="例：p" />
+      <button class="btn primary" onclick="check(2)">判定</button>
+      <div id="r2" class="muted small"></div>
+
+      <h3>1行で言う</h3>
+      <textarea id="s2" placeholder="例：pタグは文章をまとまりとして表示する"></textarea>
+      <button class="btn" onclick="saveSentence(2)">保存</button>
+      <span id="s2msg" class="small"></span>
+    </div>
+
+    <h3>穴埋め練習（コピペしないで埋める）</h3>
+    <p class="muted">次の文章を「見出し＋箇条書き」にするなら、空欄に何を入れる？</p>
+    <pre>&lt;____&gt;今日のやること&lt;/____&gt;
+&lt;____&gt;
+  &lt;____&gt;掃除&lt;/____&gt;
+  &lt;____&gt;買い物&lt;/____&gt;
+&lt;/____&gt;</pre>
+
+    <div class="q">
+      <h3>クイズ3</h3>
+      <p class="muted">上の空欄に入るタグ名を「カンマ区切り」で答えて（例：h1,ul,li）</p>
+      <input id="q3" type="text" placeholder="例：h1,ul,li" />
+      <button class="btn primary" onclick="check(3)">判定</button>
+      <div id="r3" class="muted small"></div>
+
+      <h3>1行で言う</h3>
+      <textarea id="s3" placeholder="例：ulは箇条書きの箱で、liが項目"></textarea>
+      <button class="btn" onclick="saveSentence(3)">保存</button>
+      <span id="s3msg" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>リセット</h2>
+    <p class="muted">進捗や保存した文章を消したいとき。</p>
+    <button class="btn" onclick="resetAll()">全部リセット</button>
+  </section>
+</main>
+
+<script>
+  const answers = {
+    1: ["body"],
+    2: ["p"],
+    3: ["h1,ul,li", "h2,ul,li", "h3,ul,li"] // 見出しはh1/h2/h3でもOKにする
+  };
+
+  const checklistItems = [
+    "答えの中に「body」と「head」の違いがある",
+    "例が1つある（短いのでOK）",
+    "『保存→更新→表示』の流れに触れている",
+    "断定が強すぎない（〜の場合が多い、など）",
+    "自分の目的（今回の疑問）に直接答えている"
+  ];
+
+  function norm(s) {
+    return (s || "").trim().toLowerCase().replace(/\s+/g, "");
+  }
+
+  function setProgress() {
+    const done = Number(localStorage.getItem("doneCount") || "0");
+    const total = 3;
+    document.getElementById("progressText").textContent = `${done}/${total} クリア`;
+    document.getElementById("bar").style.width = `${Math.round((done/total)*100)}%`;
+  }
+
+  function markDone(n) {
+    const key = "done_" + n;
+    if (localStorage.getItem(key) === "1") return;
+    localStorage.setItem(key, "1");
+    const done = Number(localStorage.getItem("doneCount") || "0") + 1;
+    localStorage.setItem("doneCount", String(done));
+    setProgress();
+  }
+
+  function check(n) {
+    const v = norm(document.getElementById("q" + n).value);
+    const ok = answers[n].some(a => norm(a) === v);
+    const r = document.getElementById("r" + n);
+    if (ok) {
+      r.innerHTML = `<span class="ok">OK</span> 正解。次は「1行で言う」に進もう。`;
+      markDone(n);
+    } else {
+      r.innerHTML = `<span class="ng">NG</span> ちがう。ヒント：タグ名は短い英語1〜2文字のことが多い。`;
+    }
+  }
+
+  function saveSentence(n) {
+    const t = document.getElementById("s" + n).value.trim();
+    const msg = document.getElementById("s" + n + "msg");
+    if (t.length < 6) {
+      msg.textContent = "もう少し長く（6文字以上）書いてね。";
+      return;
+    }
+    localStorage.setItem("sentence_" + n, t);
+    msg.textContent = "保存した。";
+  }
+
+  function saveHypo() {
+    const t = document.getElementById("hypo").value.trim();
+    const msg = document.getElementById("hypomsg");
+    if (t.length < 6) { msg.textContent = "短すぎ。1行でもいいから自分の予想を書いて。"; return; }
+    localStorage.setItem("hypo", t);
+    msg.textContent = "仮説を保存した。下のAI質問テンプレを使ってOK。";
+    refreshPrompt();
+  }
+
+  function refreshPrompt() {
+    const hypo = localStorage.getItem("hypo") || "（ここに自分の仮説を書く）";
+    const p =
+`あなたはHTMLの先生です。専門用語を避けて、短く説明してください。
+
+【私の疑問】
+HTMLで、画面に表示される部分と表示されない部分の違いが分からない。
+
+【私の仮説】
+${hypo}
+
+【お願い】
+1) まず3行で説明
+2) 例を1つ（最小のHTMLで）
+3) 最後にミニ問題を2問（答えは別に）`;
+    document.getElementById("promptBox").textContent = p;
+  }
+
+  async function copyPrompt() {
+    const text = document.getElementById("promptBox").textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      document.getElementById("copymsg").textContent = "コピーした。AIに貼って聞いてOK。";
+      setTimeout(()=> document.getElementById("copymsg").textContent="", 1800);
+    } catch(e) {
+      document.getElementById("copymsg").textContent = "コピー失敗。手で選択してコピーしてね。";
+    }
+  }
+
+  function renderChecklist() {
+    const box = document.getElementById("checklist");
+    box.innerHTML = "";
+    checklistItems.forEach((t, i) => {
+      const id = "cl_" + i;
+      const checked = localStorage.getItem(id) === "1";
+      const label = document.createElement("label");
+      label.innerHTML = `<input type="checkbox" id="${id}" ${checked ? "checked" : ""}> <span>${t}</span>`;
+      box.appendChild(label);
+      label.querySelector("input").addEventListener("change", (e)=>{
+        localStorage.setItem(id, e.target.checked ? "1" : "0");
+      });
+    });
+  }
+
+  function gradeChecklist() {
+    let ok = 0;
+    checklistItems.forEach((_, i) => {
+      if (localStorage.getItem("cl_" + i) === "1") ok++;
+    });
+    const msg = document.getElementById("clmsg");
+    if (ok >= 4) msg.innerHTML = `<span class="ok">合格</span>（${ok}/5）そのAI回答は使ってよし。`;
+    else msg.innerHTML = `<span class="ng">不合格</span>（${ok}/5）まだ危ない。足りない項目を埋めてから使う。`;
+  }
+
+  function loadSaved() {
+    for (let n=1; n<=3; n++) {
+      const s = localStorage.getItem("sentence_" + n);
+      if (s) document.getElementById("s" + n).value = s;
+      const a = localStorage.getItem("done_" + n);
+      if (a === "1") document.getElementById("r" + n).innerHTML = `<span class="ok">OK</span> すでにクリア済み。`;
+    }
+    const hypo = localStorage.getItem("hypo");
+    if (hypo) document.getElementById("hypo").value = hypo;
+  }
+
+  function resetAll() {
+    if (!confirm("全部リセットする？")) return;
+    localStorage.clear();
+    location.reload();
+  }
+
+  // init
+  setProgress();
+  renderChecklist();
+  loadSaved();
+  refreshPrompt();
+</script>
+</body>
+</html>
